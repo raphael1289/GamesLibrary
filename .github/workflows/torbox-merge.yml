@@ -17,26 +17,19 @@ jobs:
       - name: Build merged catalog
         env:
           TORBOX_API_KEY: ${{ secrets.TORBOX_API_KEY }}
-        run: python3 build_torbox_catalog.py
-
-      - name: Publish release if changed
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          NEW_HASH=$(python3 -c "import json; print(json.load(open('out/manifest.json'))['catalog']['sha256'])")
-          OLD_HASH=""
-          if gh release download latest -p manifest.json -O old_manifest.json 2>/dev/null; then
-            OLD_HASH=$(python3 -c "import json; print(json.load(open('old_manifest.json'))['catalog']['sha256'])" 2>/dev/null || true)
-          fi
+          python3 build_torbox_catalog.py
+          cp out/catalog.json catalog.json
+          cp out/manifest.json manifest.json
 
-          if [ "$NEW_HASH" = "$OLD_HASH" ]; then
-            echo "Sem alterações ($NEW_HASH)."
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json manifest.json
+          if git diff --staged --quiet; then
+            echo "Sem alterações."
             exit 0
           fi
-
-          gh release delete latest -y --cleanup-tag 2>/dev/null || true
-          gh release create latest out/manifest.json out/catalog.json \
-            --target "${{ github.sha }}" \
-            --title "Catalog (TorBox + PT_BR)" \
-            --notes "Atualização automática TorBox + PT_BR_catalog.json"
+          git commit -m "chore: update TorBox + PT_BR catalog"
+          git push
