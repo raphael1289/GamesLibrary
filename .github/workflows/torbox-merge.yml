@@ -1,0 +1,42 @@
+name: Sync TorBox + PT_BR Catalog
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build merged catalog
+        env:
+          TORBOX_API_KEY: ${{ secrets.TORBOX_API_KEY }}
+        run: python3 build_torbox_catalog.py
+
+      - name: Publish release if changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NEW_HASH=$(python3 -c "import json; print(json.load(open('out/manifest.json'))['catalog']['sha256'])")
+          OLD_HASH=""
+          if gh release download latest -p manifest.json -O old_manifest.json 2>/dev/null; then
+            OLD_HASH=$(python3 -c "import json; print(json.load(open('old_manifest.json'))['catalog']['sha256'])" 2>/dev/null || true)
+          fi
+
+          if [ "$NEW_HASH" = "$OLD_HASH" ]; then
+            echo "Sem alterações ($NEW_HASH)."
+            exit 0
+          fi
+
+          gh release delete latest -y --cleanup-tag 2>/dev/null || true
+          gh release create latest out/manifest.json out/catalog.json \
+            --target "${{ github.sha }}" \
+            --title "Catalog (TorBox + PT_BR)" \
+            --notes "Atualização automática TorBox + PT_BR_catalog.json"
