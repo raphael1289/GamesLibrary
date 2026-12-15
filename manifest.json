@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T23:10:08Z",
+  "generatedAt": "2026-12-15T23:38:30Z",
   "catalog": {
-    "url": "https://github.com/raphael1289/GamesLibrary/releases/latest/download/catalog.json",
-    "sha256": "80855779eb375b515c5035c7c8cf755c18be9b7aff2e49fb26d77e828e8241ed",
-    "bytes": 21427609,
+    "url": "https://raw.githubusercontent.com/raphael1289/GamesLibrary/main/catalog.json",
+    "sha256": "9c5bfb6e5fbfa63513603cfa9c37b770a087aa47b916bccef520de5c412dc4f2",
+    "bytes": 21427451,
     "entries": 7386
   }
 }
