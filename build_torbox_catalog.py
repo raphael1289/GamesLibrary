@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 
 PT_BR_URL = "https://raw.githubusercontent.com/Langegen/switch-game-collection/main/PT_BR_catalog.json"
-TORBOX_API = "https://api.torbox.app/v1/api/torrents/mylist"
+TORBOX_API = "https://api.torbox.app/v1/api/torrents/mylist?bypass_cache=true"
 FALLBACK_COVER = "https://raw.githubusercontent.com/i3sey/pipensx/main/resources/screen_catalog.jpg"
 
 SWITCH_EXTS = (".nsp", ".xci", ".nsz", ".nro")
@@ -61,8 +61,8 @@ def detect_torrent_title_id(torrent: dict) -> str:
 
 
 def main():
-    api_key = os.environ["TORBOX_API_KEY"]
-    repo_slug = os.environ.get("GITHUB_REPOSITORY", "SEU_USUARIO/GamesLibrary")
+    api_key = os.environ["TORBOX_API_KEY"].strip()
+    repo_slug = os.environ.get("GITHUB_REPOSITORY", "raphael1289/GamesLibrary")
     now_ts = int(time.time())
 
     base_catalog = fetch_json(PT_BR_URL)
@@ -130,11 +130,11 @@ def main():
             if tid:
                 entry["title_id"] = tid
 
-        if not entry["title"].startswith("⚡"):
-            entry["title"] = f"⚡ {entry['title']}"
+        if not entry["title"].startswith("[TB]"):
+            entry["title"] = f"[TB] {entry['title']}"
         desc = entry.get("description") or ""
-        if not desc.startswith("⚡ Fonte: TorBox"):
-            entry["description"] = f"⚡ Fonte: TorBox ({raw_name})\n\n{desc}".strip()
+        if not desc.startswith("[TB] Fonte: TorBox"):
+            entry["description"] = f"[TB] Fonte: TorBox ({raw_name})\n\n{desc}".strip()
 
         torbox_entries.append(entry)
 
@@ -153,7 +153,7 @@ def main():
         "schemaVersion": 2,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now_ts)),
         "catalog": {
-            "url": f"https://github.com/{repo_slug}/releases/latest/download/catalog.json",
+            "url": f"https://raw.githubusercontent.com/{repo_slug}/main/catalog.json",
             "sha256": sha256,
             "bytes": len(catalog_bytes),
             "entries": len(merged),
