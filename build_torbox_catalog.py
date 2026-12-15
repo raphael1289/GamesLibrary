@@ -16,7 +16,10 @@ BTIH_RE = re.compile(r"urn:btih:([a-fA-F0-9]{40}|[a-zA-Z2-7]{32})", re.I)
 
 
 def fetch_json(url: str, headers: dict | None = None):
-    req = urllib.request.Request(url, headers=headers or {"User-Agent": "pipensx-torbox-sync/1"})
+    req_headers = {"User-Agent": "pipensx-torbox-sync/1"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
     with urllib.request.urlopen(req, timeout=45) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
