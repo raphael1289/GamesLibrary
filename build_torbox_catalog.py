@@ -130,11 +130,11 @@ def main():
             if tid:
                 entry["title_id"] = tid
 
-        if not entry["title"].startswith("⚡"):
-            entry["title"] = f"⚡ {entry['title']}"
+        if not entry["title"].startswith("TB"):
+            entry["title"] = f"TB {entry['title']}"
         desc = entry.get("description") or ""
-        if not desc.startswith("⚡ Fonte: TorBox"):
-            entry["description"] = f"⚡ Fonte: TorBox ({raw_name})\n\n{desc}".strip()
+        if not desc.startswith("TB Fonte: TorBox"):
+            entry["description"] = f"TB Fonte: TorBox ({raw_name})\n\n{desc}".strip()
 
         torbox_entries.append(entry)
 
