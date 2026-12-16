@@ -98,7 +98,7 @@ def main():
 
         tid = detect_torrent_title_id(t)
         norm = normalize_name(raw_name)
-        torbox_magnet = f"magnet:?xt=urn:btih:{infohash}"
+        torbox_magnet = f"magnet:?xt=urn:btih:{infohash}&tr=http%3A%2F%2Fbt4.t-ru.org%2Fann%3Fmagnet"
 
         match_idx = by_hash.get(infohash)
         if match_idx is None and tid:
