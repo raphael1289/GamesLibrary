@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T21:49:13Z",
+  "generatedAt": "2026-12-24T02:13:17Z",
   "catalog": {
     "url": "https://raw.githubusercontent.com/raphael1289/GamesLibrary/main/catalog.json",
-    "sha256": "516ebebb520c8c2583b1b864f277658ffddd3fd9496d5301fe2c08403700698a",
+    "sha256": "f005c54670d7be924d17da6628865bee7fe580b19ca59bcd075b957a11bd0e78",
     "bytes": 21444019,
     "entries": 7391
   }
